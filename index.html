@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Adiba Fairooz Chowdhury</title>
-<meta name="description" content="Research on trustworthy language and multimodal models, with a focus on AI for healthcare and low-resource languages.">
+<title>Adiba Fairooz Chowdhury | Reliable Language and Multimodal Models, AI for Healthcare</title>
+<meta name="description" content="Adiba Fairooz Chowdhury: research on reliable language and multimodal models, AI for healthcare, and low-resource NLP and speech. B.Sc. in Computer Science and Engineering, CUET. Research Assistant at ELITE Research Lab.">
+<link rel="canonical" href="https://u2004014-droid.github.io/AFC/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adiba Fairooz Chowdhury">
+<meta property="og:description" content="Research on reliable language and multimodal models, AI for healthcare, and low-resource NLP and speech.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFFFF'/%3E%3Ctext x='32' y='43' font-family='Baskerville,Palatino Linotype,Georgia,serif' font-style='italic' font-weight='bold' font-size='25' letter-spacing='-1' text-anchor='middle' fill='%23D63384'%3EAFC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -41,7 +45,10 @@ body {
 }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+a:focus-visible, .toggle:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--bg); color: var(--ink); padding: .5rem .8rem; z-index: 10; }
+.skip:focus { left: .5rem; top: .5rem; }
 
 .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
 .layout {
@@ -89,7 +96,7 @@ header.nav {
   scrollbar-width: none;
 }
 .nav .wrap::-webkit-scrollbar { display: none; }
-.nav a { color: var(--muted); text-decoration: none; }
+.nav a { color: var(--muted); text-decoration: none; padding: .75rem 0; }
 .nav a:hover { color: var(--ink); }
 .nav .home { color: var(--ink); margin-right: auto; font-weight: 600; }
 .toggle {
@@ -102,6 +109,12 @@ header.nav {
 
 .hero { padding: .25rem 0 1.75rem; }
 .lead { font-size: 1.3rem; line-height: 1.5; margin: 0 0 1.25rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; font-size: 1.05rem; margin: 1.1rem 0 0; }
+.btn {
+  display: inline-block; padding: .35rem .9rem; border: 1px solid var(--accent);
+  border-radius: 4px; text-decoration: none; color: var(--accent);
+}
+.btn:hover { background: var(--soft); }
 
 section { padding: 2.25rem 0; border-top: 1px solid var(--line); }
 section:first-of-type { border-top: 0; padding-top: 0; }
@@ -114,11 +127,15 @@ p { margin: 0 0 1rem; }
 .news li { display: grid; grid-template-columns: 5.2rem 1fr; gap: .5rem; margin-bottom: .55rem; line-height: 1.5; }
 .news .date { color: var(--muted); font-size: 1rem; }
 
-.theme { margin-bottom: 1rem; }
+.theme { margin-bottom: 1.25rem; }
 .theme:last-child { margin-bottom: 0; }
-.theme ul { margin: 0 0 .5rem; padding-left: 1.2rem; font-size: 1.05rem; line-height: 1.5; }
-.theme li { margin-bottom: .45rem; }
-.tag { font-size: .9rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; margin-left: .3rem; }
+.theme p { margin-bottom: .5rem; }
+.status { font-size: .95rem; color: var(--muted); }
+.badge {
+  display: inline-block; font-size: .85rem; line-height: 1.5; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 4px; padding: 0 .45rem; margin-left: .35rem;
+  vertical-align: middle; font-weight: 400;
+}
 
 .pubs { margin: 0; padding-left: 1.2rem; font-size: 1.05rem; line-height: 1.5; }
 .pubs li { margin-bottom: .8rem; padding-left: .2rem; }
@@ -126,9 +143,7 @@ p { margin: 0 0 1rem; }
 .more { margin-top: 1.25rem; }
 .more summary { cursor: pointer; color: var(--accent); font-size: 1.05rem; margin-bottom: .9rem; }
 .more summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .more[open] summary { margin-bottom: 1rem; }
-.status { font-size: .95rem; color: var(--muted); }
 
 .entry { margin-bottom: 1.4rem; }
 .entry .row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -145,6 +160,7 @@ ul.plain { padding-left: 1.1rem; margin: 0; }
 ul.plain li { margin-bottom: .5rem; }
 
 footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95rem; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
 @media (max-width: 820px) {
   .layout { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.5rem; }
@@ -163,13 +179,16 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
 </head>
 
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="wrap">
     <a class="home" href="#top">Adiba Fairooz Chowdhury</a>
     <a href="#research">Research</a>
+    <a href="#current">Current work</a>
     <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
     <a href="#background">Background</a>
+    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
     <a href="cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
     <button class="toggle" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
@@ -184,30 +203,35 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
     </div>
     <div class="meta-block">
       <h1>Adiba Fairooz Chowdhury</h1>
-      <p class="affil">B.Sc. in Computer Science &amp; Engineering, Chittagong University of Engineering &amp; Technology (2022&ndash;2026). Research Assistant at ELITE Research Lab.</p>
+      <p class="affil">Research Assistant, ELITE Research Lab.<br>B.Sc. in Computer Science &amp; Engineering, Chittagong University of Engineering &amp; Technology (2026).</p>
     </div>
     <div class="links">
       <a href="mailto:adibafairoozchowdhury@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+      <a href="cv.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV (PDF)</a>
       <a href="https://scholar.google.com/citations?user=3_9y-xUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
-      <a href="https://www.researchgate.net/profile/Adiba-Fairooz-Chowdhury" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-researchgate" aria-hidden="true"></i> ResearchGate</a>
       <a href="https://orcid.org/0009-0002-8496-3527" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-orcid" aria-hidden="true"></i> ORCID</a>
+      <a href="https://www.researchgate.net/profile/Adiba-Fairooz-Chowdhury" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-researchgate" aria-hidden="true"></i> ResearchGate</a>
       <a href="https://github.com/AdibAFC" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-      <a href="https://www.kaggle.com/adibafc" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-kaggle" aria-hidden="true"></i> Kaggle</a>
-      <a href="https://leetcode.com/u/A_d1b_A/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code" aria-hidden="true"></i> LeetCode</a>
       <a href="https://www.linkedin.com/in/adiba-fairooz-chowdhury-3423442b6/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      <a href="https://www.kaggle.com/adibafc" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-kaggle" aria-hidden="true"></i> Kaggle</a>
     </div>
   </aside>
 
-  <div class="content">
+  <div class="content" id="main">
     <div class="hero">
       <p class="lead">I work on language and multimodal models that stay dependable in hard conditions: noisy or misleading inputs, scarce labels, and high-stakes settings such as healthcare. Most of my work is on health-related AI and on low-resource languages, and I am building a growing interest in the robustness and security of language models.</p>
-      <p>I recently finished my B.Sc. at CUET and now work as a Research Assistant at ELITE Research Lab. I am applying for fully funded PhD programs starting Fall 2027.</p>
+      <p>I recently finished my B.Sc. at CUET and work as a Research Assistant at ELITE Research Lab. I am applying to PhD programs in computer science starting Fall 2027.</p>
+      <p class="cta">
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+        <a class="btn" href="#publications">Publications</a>
+        <a class="btn" href="mailto:adibafairoozchowdhury@gmail.com">Email me</a>
+      </p>
     </div>
 
     <section id="news">
       <h2>News</h2>
       <ul class="news">
-        <li><span class="date">Dec 2026</span><span>Paper on myocardial infarction prediction published in <em>Discover Artificial Intelligence</em> (Springer Nature) on 8 December.</span></li>
+        <li><span class="date">Dec 2026</span><span>Paper on myocardial infarction prediction published in <em>Discover Artificial Intelligence</em> (Springer Nature).</span></li>
         <li><span class="date">Jul 2026</span><span>Four co-authored papers accepted, three at IEEE OMLET and one at IEEE i-COSTE.</span></li>
         <li><span class="date">Jun 2026</span><span>Joined ELITE Research Lab as a Research Assistant.</span></li>
         <li><span class="date">Mar 2026</span><span>Finalist (top 17 of 192 teams) at DL Sprint 4.0, BUET CSE Fest.</span></li>
@@ -225,7 +249,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
 
       <div class="theme">
         <h3>Reliable and robust language and multimodal models</h3>
-        <p>How models behave on noisy, misleading, or adversarial inputs, and how to evaluate them. Examples are an adversarial benchmark for Bengali multimodal fake news and a method to forecast whether fusing modalities will help. The security of language models, such as jailbreaks and manipulation through the text a model reads, is a newer interest. I am coming to it from LLM fine-tuning, multi-agent systems, and adversarial evaluation.</p>
+        <p>How models behave on noisy, misleading, or adversarial inputs, and how to evaluate them. Examples are an adversarial benchmark for Bengali multimodal fake news and a method to forecast whether fusing modalities will help. The security of language models, such as jailbreaks and manipulation through the text a model reads, is a newer interest, which I am approaching from LLM fine-tuning, multi-agent systems, and adversarial evaluation.</p>
       </div>
 
       <div class="theme">
@@ -237,61 +261,53 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
         <h3>Low-resource languages and speech</h3>
         <p>How well general-purpose LLMs and speech models carry over to Bengali and Arabic, and what it takes to close the gap.</p>
       </div>
-
-      <p class="small">My papers and code are listed under <a href="#publications">Publications</a>.</p>
-    </section>
-
-    <section id="publications">
-      <h2>Publications</h2>
-      <ul class="pubs">
-        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, A. Banu, R. Hossain, M. Chowdhury. Automated Resume Evaluation Using Large Language Models: A Multi-Agent Framework with Fine-Tuning and Prompt Engineering. <em>IEEE Access</em>, 14, 2026. <a href="https://doi.org/10.1109/ACCESS.2026.3696456">DOI</a> &middot; <a href="https://github.com/AdibAFC/Resume-Screening">code</a></li>
-        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, A. Banu, R. Hossain. CareerCorpus: A Comprehensive Dataset of Annotated Resumes. <em>Data in Brief</em>, 2026. <a href="https://doi.org/10.1016/j.dib.2026.112567">DOI</a></li>
-        <li><span class="me">A. F. Chowdhury</span>, M. S. Chowdhury. Quasar@EEUCA 2026: Multimodal Deep Learning for Vaccine Stance Detection in Memes. <em>EEUCA Workshop, ACL</em>, 2026. <a href="https://doi.org/10.18653/v1/2026.eeuca-1.13">DOI</a> &middot; <a href="https://github.com/AdibAFC/Quasar-at-EEUCA-Multimodal-Vaccine-Meme-Stance-Detection">code</a></li>
-        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>. Quasar at MAHED Shared Task: Decoding Emotions and Offense in Arabic Text using LLM and Transformer-Based Approaches. <em>ArabicNLP, ACL</em>, 2025. <a href="https://aclanthology.org/2025.arabicnlp-sharedtasks.95/">ACL Anthology</a> &middot; <a href="https://github.com/AdibAFC/Quasar_UNLP">code</a></li>
-        <li><span class="me">A. F. Chowdhury</span>, M. S. Chowdhury. Quasar at AraHealthQA Track 1: Leveraging Zero-Shot LLMs for Q&amp;A Categorization in Arabic Mental Health. <em>ArabicNLP, ACL</em>, 2025. <a href="https://aclanthology.org/2025.arabicnlp-sharedtasks.23/">ACL Anthology</a> &middot; <a href="https://github.com/AdibAFC/Quasar_ArahealthQA-Track1-MentalQA">code</a></li>
-        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>. Robust Long-Form Bangla Speech Processing: ASR and Speaker Diarization. <em>arXiv</em>:2602.21741, 2026. <a href="https://arxiv.org/abs/2602.21741">arXiv</a> &middot; <a href="https://github.com/AdibAFC/Multi-Dialectal-Bengali-Speech-Recognition">code</a></li>
-      </ul>
-      <details class="more">
-        <summary>Other co-authored papers (7)</summary>
-        <ul class="pubs">
-        <li>M. S. Chowdhury, M. Chowdhury, <span class="me">A. F. Chowdhury</span>. Myocardial Infarction Prediction Using Adaptive Machine Learning and Explainable AI Techniques. <em>Discover Artificial Intelligence</em>, 6, 2081, 2026. <a href="https://doi.org/10.1007/s44163-026-02874-w">DOI</a></li>
-        <li>H. Akter, M. Chowdhury, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>. Multiclass Pregnancy Risk Prediction Using Feature Engineering, Ensemble Learning, and Explainable AI. <em>IEEE OMLET</em>, 2026. <span class="status">Accepted</span></li>
-        <li>A. S. Dipto, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, R. Dhar, A. Rahman, M. Chowdhury. An Explainable Multi-Class Machine Learning Framework for Differential Diagnosis of Mosquito-Borne Diseases. <em>IEEE OMLET</em>, 2026. <span class="status">Accepted</span></li>
-        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, A. Banu, R. Hossain. Automated Bengali Physics MCQ Solver: A Large Language Model Approach with Chain-of-Thought Reasoning. <em>IEEE QPAIN</em>, 2026. <a href="https://doi.org/10.1109/QPAIN69676.2026.11545654">DOI</a> &middot; <a href="https://github.com/AdibAFC/Bangla-Physics-MCQ-Solver">code</a></li>
-        <li>N. Shahriar, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, M. Chowdhury. URL-Only Phishing Detection Based on Structural and Character-Level Lexical Fusion Using TF-IDF and LightGBM. <em>IEEE i-COSTE</em>, 2026. <span class="status">Accepted</span></li>
-        <li>M. A. Ashir, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, M. Chowdhury, R. Aich, N. Das. An AI-Enhanced Four-Class Stacking Ensemble Framework for Explainable Income Tax Fraud Detection Using Calibrated NBR IT-10B Structure. <em>IEEE OMLET</em>, 2026. <span class="status">Accepted</span></li>
-        <li>M. Sultana, M. S. Chowdhury, T. A. Ridi, <span class="me">A. F. Chowdhury</span>, W. Alam, F. Amin. Elegant: Skin and Hair Care Assistant. <em>IEEE ICCCT</em>, 2025. <a href="https://doi.org/10.1109/ICCCT63501.2025.11019494">DOI</a></li>
-        </ul>
-      </details>
-      <p class="small" style="margin-top:1rem">Full list on <a href="https://scholar.google.com/citations?user=3_9y-xUAAAAJ&amp;hl=en">Google Scholar</a>.</p>
     </section>
 
     <section id="current">
       <h2>Current work</h2>
 
       <div class="theme">
-        <h3>Few-shot SAM for echocardiography</h3>
-        <p>Adapting the Segment Anything Model to segment the four heart chambers in blurry, grainy ultrasound when only a few labeled frames exist. The method perturbs prompts in polar coordinates around the probe apex to respect the fan shape of the image. Early results on EchoCP, EchoNet-Dynamic, and CAMUS are promising, and the manuscript is in preparation.</p>
+        <h3>Few-shot SAM for echocardiography <span class="badge">Manuscript in preparation</span></h3>
+        <p class="status">Lead researcher, ELITE Research Lab</p>
+        <p>Adapting the Segment Anything Model to segment the four heart chambers in blurry, grainy ultrasound when only a few labeled frames exist. The method perturbs prompts in polar coordinates around the probe apex, so that it respects the fan shape of the image. On EchoCP, Dice rises from 0.006 for zero-shot SAM to 0.931 with one labeled frame. It outperforms standard Cartesian perturbation on three public datasets (EchoCP, EchoNet-Dynamic, and CAMUS), and a U-Net trained on the same frames (0.939 vs. 0.559 at five shots).</p>
       </div>
 
       <div class="theme">
-        <h3>Adversarial benchmark for Bengali multimodal fake news (B.Sc. thesis)</h3>
+        <h3>Fuse, ensemble, or stay unimodal? Forecasting multimodal fusion gain <span class="badge">In progress</span></h3>
+        <p class="status">Researcher, ELITE Research Lab</p>
+        <p>Adding a second modality does not always beat the best single-modality model, and how much it helps is usually learned only after a fusion network is trained. This work tests whether prediction-level statistics from separate audio-only and video-only classifiers, such as the performance gap, disagreement, error overlap, and confidence, can forecast the gain beforehand. It covers six public audio-video, speech, and image-text datasets and 432 experimental runs. So far, a simple validation-weighted ensemble stays within about 0.012 Macro-F1 of the best fusion network on clean data, and no forecast-based rule has beaten always using that ensemble.</p>
+      </div>
+
+      <div class="theme">
+        <h3>Adversarial benchmark for Bengali multimodal fake news <span class="badge">B.Sc. thesis, in progress</span></h3>
+        <p class="status">Supervisor: Md. Shafiul Alam Forhad, Assistant Professor, Department of CSE, CUET</p>
         <p>A progressively harder adversarial benchmark for Bengali multimodal fake news, together with a detector guided by cross-modal consistency between text and image.</p>
-      </div>
-
-      <div class="theme">
-        <h3>Fuse, ensemble, or stay unimodal? Forecasting multimodal fusion gain from unimodal predictions</h3>
-        <p>Combining audio and video does not always outperform the best single-modality model. This work investigates whether prediction-level statistics from separate audio-only and video-only classifiers&mdash;such as the performance gap, disagreement rate, error overlap, and confidence&mdash;can forecast, before any fusion model is trained, whether fusion will help and by how much.</p>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Software projects</h2>
-      <div class="repo"><a href="https://github.com/shadmansaleh/CuetPS">CUET Photographic Society Platform</a> <span class="small">2024</span><p>MERN photo exhibition site with uploads, comments, and a JWT-protected admin dashboard.</p></div>
-      <div class="repo"><a href="https://github.com/RashfiTabassum/laravel-payment-gateway-system">Laravel Payment Gateway System</a> <span class="small">Industrial attachment, 2025</span><p>Payment processing APIs and refunds, built with Laravel, PHP, and MySQL.</p></div>
-      <div class="repo"><a href="https://github.com/AdibAFC/CUET-Result-Tracker-Extension">CUET Result Tracker</a> <span class="small">2024</span><p>Chrome extension for tracking results and calculating CGPA.</p></div>
-      <div class="repo"><a href="https://github.com/AdibAFC/IP_MamaJaba">IP MamaJaba</a> <span class="small">2023</span><p>Role-based rickshaw ride-calling platform with driver accept or decline and an admin dashboard.</p></div>
-      <div class="repo"><a href="https://github.com/AdibAFC/CareerPathX">CareerPathX</a> <span class="small">2023</span><p>Desktop job portal in Java Swing with job posting, profiles, and recruitment workflows.</p></div>
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul class="pubs">
+        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, A. Banu, R. Hossain, M. Chowdhury. Automated Resume Evaluation Using Large Language Models: A Multi-Agent Framework with Fine-Tuning and Prompt Engineering. <em>IEEE Access</em>, 14, 2026. <a href="https://doi.org/10.1109/ACCESS.2026.3696456">DOI</a> &middot; <a href="https://github.com/AdibAFC/Resume-Screening">code</a></li>
+        <li><span class="me">A. F. Chowdhury</span>, M. S. Chowdhury. Quasar@EEUCA 2026: Multimodal Deep Learning for Vaccine Stance Detection in Memes. <em>EEUCA Workshop, ACL</em>, 2026. <a href="https://doi.org/10.18653/v1/2026.eeuca-1.13">DOI</a> &middot; <a href="https://github.com/AdibAFC/Quasar-at-EEUCA-Multimodal-Vaccine-Meme-Stance-Detection">code</a></li>
+        <li><span class="me">A. F. Chowdhury</span>, M. S. Chowdhury. Quasar at AraHealthQA Track 1: Leveraging Zero-Shot LLMs for Q&amp;A Categorization in Arabic Mental Health. <em>ArabicNLP, ACL</em>, 2025. <a href="https://aclanthology.org/2025.arabicnlp-sharedtasks.23/">ACL Anthology</a> &middot; <a href="https://github.com/AdibAFC/Quasar_ArahealthQA-Track1-MentalQA">code</a></li>
+        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>. Quasar at MAHED Shared Task: Decoding Emotions and Offense in Arabic Text using LLM and Transformer-Based Approaches. <em>ArabicNLP, ACL</em>, 2025. <a href="https://aclanthology.org/2025.arabicnlp-sharedtasks.95/">ACL Anthology</a> &middot; <a href="https://github.com/AdibAFC/Quasar_UNLP">code</a></li>
+        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>. Robust Long-Form Bangla Speech Processing: ASR and Speaker Diarization. <em>arXiv</em>:2602.21741, 2026. <a href="https://arxiv.org/abs/2602.21741">arXiv</a> &middot; <a href="https://github.com/AdibAFC/Multi-Dialectal-Bengali-Speech-Recognition">code</a></li>
+        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, A. Banu, R. Hossain. CareerCorpus: A Comprehensive Dataset of Annotated Resumes. <em>Data in Brief</em>, 2026. <a href="https://doi.org/10.1016/j.dib.2026.112567">DOI</a></li>
+      </ul>
+      <details class="more">
+        <summary>Other co-authored papers (7)</summary>
+        <ul class="pubs">
+        <li>M. S. Chowdhury, M. Chowdhury, <span class="me">A. F. Chowdhury</span>. Myocardial Infarction Prediction Using Adaptive Machine Learning and Explainable AI Techniques. <em>Discover Artificial Intelligence</em>, 6, 2081, 2026. <a href="https://doi.org/10.1007/s44163-026-02874-w">DOI</a></li>
+        <li>M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, A. Banu, R. Hossain. Automated Bengali Physics MCQ Solver: A Large Language Model Approach with Chain-of-Thought Reasoning. <em>IEEE QPAIN</em>, 2026. <a href="https://doi.org/10.1109/QPAIN69676.2026.11545654">DOI</a> &middot; <a href="https://github.com/AdibAFC/Bangla-Physics-MCQ-Solver">code</a></li>
+        <li>M. Sultana, M. S. Chowdhury, T. A. Ridi, <span class="me">A. F. Chowdhury</span>, W. Alam, F. Amin. Elegant: Skin and Hair Care Assistant. <em>IEEE ICCCT</em>, 2025. <a href="https://doi.org/10.1109/ICCCT63501.2025.11019494">DOI</a></li>
+        <li>H. Akter, M. Chowdhury, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>. Multiclass Pregnancy Risk Prediction Using Feature Engineering, Ensemble Learning, and Explainable AI. <em>IEEE OMLET</em>, 2026. <span class="status">Accepted</span></li>
+        <li>A. S. Dipto, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, R. Dhar, A. Rahman, M. Chowdhury. An Explainable Multi-Class Machine Learning Framework for Differential Diagnosis of Mosquito-Borne Diseases. <em>IEEE OMLET</em>, 2026. <span class="status">Accepted</span></li>
+        <li>M. A. Ashir, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, M. Chowdhury, R. Aich, N. Das. An AI-Enhanced Four-Class Stacking Ensemble Framework for Explainable Income Tax Fraud Detection Using Calibrated NBR IT-10B Structure. <em>IEEE OMLET</em>, 2026. <span class="status">Accepted</span></li>
+        <li>N. Shahriar, M. S. Chowdhury, <span class="me">A. F. Chowdhury</span>, M. Chowdhury. URL-Only Phishing Detection Based on Structural and Character-Level Lexical Fusion Using TF-IDF and LightGBM. <em>IEEE i-COSTE</em>, 2026. <span class="status">Accepted</span></li>
+        </ul>
+      </details>
+      <p class="small" style="margin-top:1rem">Full list on <a href="https://scholar.google.com/citations?user=3_9y-xUAAAAJ&amp;hl=en">Google Scholar</a>.</p>
     </section>
 
     <section id="background">
@@ -301,25 +317,18 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
         <div class="row"><span class="title">Research Assistant</span><span class="when">Jun 2026 &ndash; Present</span></div>
         <p class="where">ELITE Research Lab (ELITELab AI), Remote</p>
         <ul>
-          <li>Leading the echocardiography SAM project above.</li>
+          <li>Leading the echocardiography SAM project and the fusion-gain study described under <a href="#current">Current work</a>.</li>
+          <li>Building benchmarking pipelines for explainable AI, LLM, and retrieval-augmented generation (RAG) experiments with mentors.</li>
           <li>Developing an AI-powered educational platform for Bangladeshi students.</li>
-          <li>Researching explainable AI, LLMs, and retrieval-augmented generation (RAG), and building benchmarking pipelines with mentors.</li>
         </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row"><span class="title">Industrial Attachment, Full Stack Development</span><span class="when">Nov 2025</span></div>
-        <p class="where">SoftRobotics, Chittagong</p>
-        <ul><li>Built a Laravel payment gateway with a team on GitHub, covering payment processing, refunds, and multiple gateway integrations.</li></ul>
       </div>
 
       <div class="entry">
         <div class="row"><span class="title">B.Sc. in Computer Science &amp; Engineering</span><span class="when">2022&ndash;2026</span></div>
         <p class="where">Chittagong University of Engineering &amp; Technology (CUET)</p>
         <ul>
-          <li>CGPA 3.68 / 4.00 (Last 2 years / upper-division GPA: <strong>3.81 / 4.00</strong>).</li>
-          <li>Academic scholarship seven times.</li>
-          <li>Thesis: <em>A Progressive Adversarial Benchmark and Cross-Modal Consistency Guided Detection for Bengali Multimodal Fake News Detection</em>.</li>
+          <li>CGPA 3.68 / 4.00 (3.81 / 4.00 over the last 78.25 credits). Academic scholarship awarded seven times.</li>
+          <li>Tutored physics, chemistry, and mathematics throughout my undergraduate years.</li>
           <li>Relevant coursework: Machine Learning, Artificial Intelligence, Digital Image Processing, Digital Signal Processing, Algorithms, Applied Statistics, Linear Algebra, Mathematical Programming, Information Security.</li>
         </ul>
       </div>
@@ -330,14 +339,21 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
         <ul><li>GPA 5.00 / 5.00</li></ul>
       </div>
 
-      <h3 style="margin-top:1.75rem">Other recognition</h3>
+      <div class="entry">
+        <div class="row"><span class="title">Industrial Attachment, Full Stack Development</span><span class="when">Nov 2025</span></div>
+        <p class="where">SoftRobotics, Chattogram</p>
+        <ul><li>Built a Laravel payment gateway with a team on GitHub, covering payment processing, refunds, and multiple gateway integrations.</li></ul>
+      </div>
+
+      <h3 style="margin-top:1.75rem">Awards and recognition</h3>
       <ul class="plain">
         <li>Finalist, DL Sprint 4.0, BUET CSE Fest, 2026 (long-form Bangla speech, top 17 of 192 teams).</li>
-        <li>3rd place, Phase I, CUET Intra ML Contest (Bangla physics MCQ solver, 90% public and 84% private accuracy).</li>
+        <li>8th of 25 teams, EEUCA 2026 shared task (vaccine stance detection in memes).</li>
         <li>4th place, AraHealthQA Track 1 shared task, ArabicNLP 2025 (zero-shot Q&amp;A categorization in Arabic mental health).</li>
+        <li>3rd place, Phase I, CUET Intra ML Contest, 2025 (Bangla physics MCQ solver, 90% public and 84% private accuracy).</li>
         <li>30th place, Shobdotori multi-dialectal Bengali speech recognition, 2025.</li>
         <li>19th place, IIUC Tech Fest inter-university contest (team bitTrio), 2025.</li>
-        <li>Pupil on <a href="https://codeforces.com/profile/A_d1b_A">Codeforces</a>, max rating 1200+.</li>
+        <li>Pupil on <a href="https://codeforces.com/profile/A_d1b_A">Codeforces</a> (max rating 1200+); also on <a href="https://leetcode.com/u/A_d1b_A/">LeetCode</a>.</li>
       </ul>
 
       <h3 style="margin-top:1.75rem">Skills</h3>
@@ -348,15 +364,31 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
       </ul>
     </section>
 
+    <section id="projects">
+      <h2>Software projects</h2>
+      <details class="more" style="margin-top:0">
+        <summary>Show five side projects</summary>
+        <div class="repo"><a href="https://github.com/shadmansaleh/CuetPS">CUET Photographic Society Platform</a> <span class="small">2024</span><p>MERN photo exhibition site with uploads, comments, and a JWT-protected admin dashboard.</p></div>
+        <div class="repo"><a href="https://github.com/RashfiTabassum/laravel-payment-gateway-system">Laravel Payment Gateway System</a> <span class="small">Industrial attachment, 2025</span><p>Payment processing APIs and refunds, built with Laravel, PHP, and MySQL.</p></div>
+        <div class="repo"><a href="https://github.com/AdibAFC/CUET-Result-Tracker-Extension">CUET Result Tracker</a> <span class="small">2024</span><p>Chrome extension for tracking results and calculating CGPA.</p></div>
+        <div class="repo"><a href="https://github.com/AdibAFC/IP_MamaJaba">IP MamaJaba</a> <span class="small">2023</span><p>Role-based rickshaw ride-calling platform with driver accept or decline and an admin dashboard.</p></div>
+        <div class="repo"><a href="https://github.com/AdibAFC/CareerPathX">CareerPathX</a> <span class="small">2023</span><p>Desktop job portal in Java Swing with job posting, profiles, and recruitment workflows.</p></div>
+      </details>
+    </section>
+
     <section id="contact">
       <h2>Contact</h2>
       <p>The best way to reach me is email: <a href="mailto:adibafairoozchowdhury@gmail.com">adibafairoozchowdhury@gmail.com</a>. I am happy to talk about research collaborations, health-related NLP, low-resource languages, or anything on this page.</p>
+      <p class="small">Profiles: <a href="https://scholar.google.com/citations?user=3_9y-xUAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://orcid.org/0009-0002-8496-3527">ORCID</a> &middot; <a href="https://github.com/AdibAFC">GitHub</a> &middot; <a href="https://www.linkedin.com/in/adiba-fairooz-chowdhury-3423442b6/">LinkedIn</a></p>
     </section>
   </div>
 </main>
 
 <footer>
-  <div class="wrap">&copy; 2026 Adiba Fairooz Chowdhury</div>
+  <div class="wrap">
+    <span>&copy; 2026 Adiba Fairooz Chowdhury</span>
+    <span>Last updated: December 2026</span>
+  </div>
 </footer>
 
 <script>
@@ -366,7 +398,11 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: .95
 
   try {
     const saved = localStorage.getItem('theme');
-    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+    if (saved === 'dark' || saved === 'light') {
+      root.setAttribute('data-theme', saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      root.setAttribute('data-theme', 'dark');
+    }
   } catch (e) {}
 
   function updateToggle() {
