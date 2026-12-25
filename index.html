@@ -269,19 +269,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       <div class="theme">
         <h3>Few-shot SAM for echocardiography <span class="badge">Manuscript in preparation</span></h3>
         <p class="status">Second author (equal contribution), ELITE Research Lab</p>
-        <p>Adapting the Segment Anything Model to segment the four heart chambers in blurry, grainy ultrasound when only a few labeled frames exist. The method perturbs prompts in polar coordinates around the probe apex, so that it respects the fan shape of the image. On EchoCP, Dice rises from 0.006 for zero-shot SAM to 0.931 with one labeled frame. It outperforms standard Cartesian perturbation on three public datasets (EchoCP, EchoNet-Dynamic, and CAMUS), and a U-Net trained on the same frames (0.939 vs. 0.559 at five shots).</p>
+        <p>Adapting the Segment Anything Model to heart-chamber segmentation in ultrasound with very few labeled frames, by perturbing prompts in polar coordinates to match the fan-shaped image. On EchoCP, Dice rises from 0.006 (zero-shot) to 0.931 with one labeled frame, and the method beats Cartesian perturbation on three public datasets. At five shots, it scores 0.939 vs. 0.559 for an unprompted U-Net trained on the same frames.</p>
       </div>
 
       <div class="theme">
         <h3>Fuse, ensemble, or stay unimodal? Forecasting multimodal fusion gain <span class="badge">In progress</span></h3>
         <p class="status">Researcher, ELITE Research Lab</p>
-        <p>Adding a second modality does not always beat the best single-modality model, and how much it helps is usually learned only after a fusion network is trained. This work tests whether prediction-level statistics from separate audio-only and video-only classifiers, such as the performance gap, disagreement, error overlap, and confidence, can forecast the gain beforehand. It covers six public audio-video, speech, and image-text datasets and 432 experimental runs. So far, a simple validation-weighted ensemble stays within about 0.012 Macro-F1 of the best fusion network on clean data, and no forecast-based rule has beaten always using that ensemble.</p>
+        <p>Testing whether statistics from two unimodal classifiers can forecast, before training a fusion network, how much fusion will help. Across six public datasets and 432 runs, a simple validation-weighted ensemble has so far stayed within about 0.012 Macro-F1 of the best fusion network on clean data, and no forecast-based rule has beaten always using it.</p>
       </div>
 
       <div class="theme">
         <h3>Adversarial benchmark and detector for Bengali multimodal fake news <span class="badge">B.Sc. thesis</span></h3>
         <p class="status">Supervisor: Md. Shafiul Alam Forhad, Assistant Professor, Department of CSE, CUET</p>
-        <p>Existing Bengali multimodal fake news datasets mostly contain collected real-world fake news and lack systematically built adversarial samples. I built a five-round progressive benchmark with increasingly hard manipulations (adversarial text generation, linguistic attacks, coordinated text-image editing, random image swapping, and semantic image swapping) and five detectors, from a BanglaBERT text classifier to multimodal models with cross-modal attention, consistency modeling, and forensic features. The final model, Cross-Modal Consistency Guided Fusion (CMCGF), is the best overall, with F1 of 0.9850, 0.9047, and 0.9150 on the first three rounds. It falls to 0.5040 and 0.5357 on random and semantic image swaps, which shows how fragile detectors remain when an image does not match its text.</p>
+        <p>A five-round benchmark of increasingly hard text and image manipulations, with five detectors. My model, CMCGF, performs best overall (F1 0.9850, 0.9047, and 0.9150 on the first three rounds) but falls to 0.5040 and 0.5357 on random and semantic image swaps, showing that detectors remain fragile when image and text do not match.</p>
       </div>
     </section>
 
@@ -319,7 +319,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         <ul>
           <li>Co-authoring the echocardiography SAM project and running the fusion-gain study described under <a href="#current">Current work</a>.</li>
           <li>Building benchmarking pipelines for explainable AI, LLM, and retrieval-augmented generation (RAG) experiments with mentors.</li>
-          <!-- <li>Developing an AI-powered educational platform for Bangladeshi students.</li> -->
         </ul>
       </div>
 
@@ -334,12 +333,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       </div>
 
       <div class="entry">
-        <div class="row"><span class="title">Higher Secondary Certificate (HSC)</span><span class="when">2018&ndash;2020</span></div>
-        <p class="where">Government Hazi Muhammad Mohsin College</p>
-        <ul><li>GPA 5.00 / 5.00</li></ul>
-      </div>
-
-      <div class="entry">
         <div class="row"><span class="title">Industrial Attachment, Full Stack Development</span><span class="when">Nov 2025</span></div>
         <p class="where">SoftRobotics, Chattogram</p>
         <ul><li>Built a Laravel payment gateway with a team on GitHub, covering payment processing, refunds, and multiple gateway integrations.</li></ul>
@@ -351,9 +344,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         <li>8th of 25 teams, EEUCA 2026 shared task (vaccine stance detection in memes).</li>
         <li>4th place, AraHealthQA Track 1 shared task, ArabicNLP 2025 (zero-shot Q&amp;A categorization in Arabic mental health).</li>
         <li>3rd place, Phase I, CUET Intra ML Contest, 2025 (Bangla physics MCQ solver, 90% public and 84% private accuracy).</li>
-        <li>30th place, Shobdotori multi-dialectal Bengali speech recognition, 2025.</li>
-        <li>19th place, IIUC Tech Fest inter-university contest (team bitTrio), 2025.</li>
-        <li>Pupil on <a href="https://codeforces.com/profile/A_d1b_A">Codeforces</a> (max rating 1200+); also on <a href="https://leetcode.com/u/A_d1b_A/">LeetCode</a>.</li>
       </ul>
 
       <h3 style="margin-top:1.75rem">Skills</h3>
