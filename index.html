@@ -268,7 +268,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 
       <div class="theme">
         <h3>Few-shot SAM for echocardiography <span class="badge">Manuscript in preparation</span></h3>
-        <p class="status">Lead researcher, ELITE Research Lab</p>
+        <p class="status">Second author (equal contribution), ELITE Research Lab</p>
         <p>Adapting the Segment Anything Model to segment the four heart chambers in blurry, grainy ultrasound when only a few labeled frames exist. The method perturbs prompts in polar coordinates around the probe apex, so that it respects the fan shape of the image. On EchoCP, Dice rises from 0.006 for zero-shot SAM to 0.931 with one labeled frame. It outperforms standard Cartesian perturbation on three public datasets (EchoCP, EchoNet-Dynamic, and CAMUS), and a U-Net trained on the same frames (0.939 vs. 0.559 at five shots).</p>
       </div>
 
@@ -279,9 +279,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       </div>
 
       <div class="theme">
-        <h3>Adversarial benchmark for Bengali multimodal fake news <span class="badge">B.Sc. thesis, in progress</span></h3>
+        <h3>Adversarial benchmark and detector for Bengali multimodal fake news <span class="badge">B.Sc. thesis</span></h3>
         <p class="status">Supervisor: Md. Shafiul Alam Forhad, Assistant Professor, Department of CSE, CUET</p>
-        <p>A progressively harder adversarial benchmark for Bengali multimodal fake news, together with a detector guided by cross-modal consistency between text and image.</p>
+        <p>Existing Bengali multimodal fake news datasets mostly contain collected real-world fake news and lack systematically built adversarial samples. I built a five-round progressive benchmark with increasingly hard manipulations (adversarial text generation, linguistic attacks, coordinated text-image editing, random image swapping, and semantic image swapping) and five detectors, from a BanglaBERT text classifier to multimodal models with cross-modal attention, consistency modeling, and forensic features. The final model, Cross-Modal Consistency Guided Fusion (CMCGF), is the best overall, with F1 of 0.9850, 0.9047, and 0.9150 on the first three rounds. It falls to 0.5040 and 0.5357 on random and semantic image swaps, which shows how fragile detectors remain when an image does not match its text.</p>
       </div>
     </section>
 
@@ -317,9 +317,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         <div class="row"><span class="title">Research Assistant</span><span class="when">Jun 2026 &ndash; Present</span></div>
         <p class="where">ELITE Research Lab (ELITELab AI), Remote</p>
         <ul>
-          <li>Leading the echocardiography SAM project and the fusion-gain study described under <a href="#current">Current work</a>.</li>
+          <li>Co-authoring the echocardiography SAM project and running the fusion-gain study described under <a href="#current">Current work</a>.</li>
           <li>Building benchmarking pipelines for explainable AI, LLM, and retrieval-augmented generation (RAG) experiments with mentors.</li>
-          <li>Developing an AI-powered educational platform for Bangladeshi students.</li>
+          <!-- <li>Developing an AI-powered educational platform for Bangladeshi students.</li> -->
         </ul>
       </div>
 
